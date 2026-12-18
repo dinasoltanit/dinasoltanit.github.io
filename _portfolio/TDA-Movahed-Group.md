@@ -1,4 +1,5 @@
 ---
+published: false  # hidden for now; set to true to show again
 title: "Topological Data Analysis of Dark Matter Density Field"
 excerpt: "Investigating the cosmic web's structure through topological data analysis."
 collection: portfolio

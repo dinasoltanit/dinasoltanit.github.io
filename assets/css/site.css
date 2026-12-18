@@ -1,0 +1,136 @@
+/* Dina Soltani Tehrani — site styles. One file, no build step. */
+
+:root {
+  --paper: #f7f4ee;
+  --ink: #1d2a3a;
+  --text: #262a30;
+  --muted: #62676f;
+  --rule: #e2ddd3;
+  --accent: #a2421b;
+  --tag-bg: #ece6da;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --measure: 42rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+
+a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .25rem .5rem; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 1.15rem; letter-spacing: -0.005em; }
+.brand:hover { color: var(--ink); }
+.shock-mark { color: var(--ink); flex: none; }
+.site-nav { display: flex; gap: 1.25rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; }
+.site-nav a { text-decoration: none; color: var(--muted); padding: .2rem 0; border-bottom: 1px solid transparent; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Main */
+main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
+
+h1, h2, h3 { color: var(--ink); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: 2.1rem; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 .75rem; }
+h3 { font-size: 1.1rem; margin: 1.75rem 0 .5rem; }
+.page-title { margin-bottom: .5rem; }
+.lede { color: var(--muted); margin-top: 0; font-size: 1.05rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+strong { font-weight: 600; color: var(--ink); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+.section-label, .entry-date, .tag, .small { font-family: var(--mono); font-size: .75rem; letter-spacing: .03em; }
+.section-label { text-transform: uppercase; color: var(--muted); margin: 2.75rem 0 1rem; font-weight: 500; }
+.muted { color: var(--muted); }
+
+/* Home */
+.intro { display: grid; grid-template-columns: 9.5rem 1fr; gap: 2rem; align-items: start; }
+.intro img { width: 100%; height: auto; border-radius: 4px; display: block; filter: saturate(.92); }
+.intro h1 { margin-bottom: .35rem; }
+.role { color: var(--muted); font-size: 1rem; line-height: 1.5; margin-bottom: 0; }
+.home-body { margin-top: 2.25rem; }
+.home-links { margin-top: 1.25rem; }
+
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); margin: 0; }
+.news li:last-child { border-bottom: 1px solid var(--rule); }
+.news .when { font-family: var(--mono); font-size: .75rem; color: var(--muted); padding-top: .3rem; }
+
+/* Lists of papers and talks */
+.entries { list-style: none; padding: 0; margin: 0; }
+.entry { margin: 0; padding: 1rem 0; border-top: 1px solid var(--rule); }
+.entries > .entry:last-child { border-bottom: 1px solid var(--rule); }
+.entries.talks .entry { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+.entry p { margin: 0; }
+.entry-title { color: var(--ink); font-weight: 500; line-height: 1.4; }
+.entry-title a { text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.entry-meta { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.entry-date { color: var(--muted); padding-top: .35rem; }
+.tag { display: inline-block; background: var(--tag-bg); color: var(--ink); padding: .05rem .4rem; border-radius: 3px; font-size: .7rem; vertical-align: .1em; }
+details { margin-top: .5rem; font-size: 1rem; }
+summary { cursor: pointer; font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .03em; }
+summary:hover { color: var(--ink); }
+details[open] summary { margin-bottom: .5rem; }
+details p { margin-bottom: .6rem; }
+
+/* Research page */
+.finding { margin: 0 0 1.1rem; }
+.finding strong { display: block; }
+
+/* CV */
+.cv dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .25rem 1.25rem; margin: 0; }
+.cv dt { font-family: var(--mono); font-size: .75rem; color: var(--muted); padding-top: .35rem; }
+.cv dd { margin: 0 0 .9rem; }
+.cv dd p { margin: 0; }
+.cv .sub { color: var(--muted); font-size: 1rem; }
+.cv-download { font-family: var(--mono); font-size: .8rem; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--rule); }
+.footer-row { padding-top: 1.5rem; padding-bottom: 2rem; }
+.links { list-style: none; padding: 0; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-family: var(--mono); font-size: .8rem; }
+.links li { margin: 0; }
+.site-footer .links a { color: var(--muted); text-decoration: none; }
+.site-footer .links a:hover { color: var(--ink); }
+
+/* Small screens */
+@media (max-width: 560px) {
+  body { font-size: 1.0625rem; }
+  main.wrap { padding-top: 2rem; }
+  h1 { font-size: 1.75rem; }
+  .intro { grid-template-columns: 6rem 1fr; gap: 1.1rem; }
+  .news li, .entries.talks .entry, .cv dl { grid-template-columns: 1fr; gap: .1rem; }
+  .news .when, .entry-date, .cv dt { padding-top: 0; }
+  .cv dd { margin-bottom: 1rem; }
+}
+
+@media print {
+  .site-header nav, .site-footer, .skip { display: none; }
+  body { background: #fff; }
+  details { display: block; }
+}

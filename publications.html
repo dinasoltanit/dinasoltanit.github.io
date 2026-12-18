@@ -1,0 +1,25 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+redirect_from:
+  - /publication/SoltaniAluiePoF2023
+  - /publication/SoltaniAbdizadehNoori_SciRepo_2022
+---
+<p class="muted">Also on <a href="{{ site.links.scholar }}">Google Scholar</a>.</p>
+
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign review = pubs | where: "status", "under-review" %}
+{% assign published = pubs | where: "status", "published" %}
+
+{% if review.size > 0 %}
+<h2>Under review</h2>
+<ul class="entries">
+  {% for p in review %}{% include publication.html pub=p %}{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Published</h2>
+<ul class="entries">
+  {% for p in published %}{% include publication.html pub=p %}{% endfor %}
+</ul>

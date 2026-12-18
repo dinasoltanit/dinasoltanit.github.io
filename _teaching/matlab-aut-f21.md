@@ -1,4 +1,5 @@
 ---
+published: false  # hidden for now; set to true to show again
 title: "MATLAB Course - Fall 2021"
 collection: teaching
 type: "Undergraduate Electives Course"

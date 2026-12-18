@@ -1,0 +1,13 @@
+{% comment %} One talk entry. Pass talk=... {% endcomment %}
+{% assign t = include.talk %}
+<li class="entry">
+  <p class="entry-date">{{ t.date | date: "%b %Y" }}</p>
+  <div>
+    <p class="entry-title">{{ t.title }}</p>
+    <p class="entry-meta">{{ t.event }}{% if t.location %}, {{ t.location }}{% endif %}</p>
+    <p class="entry-meta"><span class="tag">{{ t.kind }}</span>{% if t.coauthors %} · with {{ t.coauthors }}{% endif %}{% if t.slides %} · <a href="{{ t.slides | relative_url }}">Slides</a>{% endif %}</p>
+    {% if t.content and t.content != "" %}
+    <details><summary>Abstract</summary>{{ t.content | markdownify }}</details>
+    {% endif %}
+  </div>
+</li>
