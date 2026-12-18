@@ -2,6 +2,8 @@
 title: 'Is Boeing really losing the game to Airbus?'
 date: 2025-12-03
 permalink: /posts/2025/12/Is-Boeing-really-losing-the-game-to-Airbus/
+published: false  # hidden for now; set to true to show again
+---
 
 **Is Boeing really losing the game to Airbus?**
 ***Work Culture, Boeing vs Airbus — What Are We Really Talking About?***

@@ -1,0 +1,15 @@
+{% comment %} One publication entry. Pass pub=... {% endcomment %}
+{% assign p = include.pub %}
+<li class="entry">
+  <p class="entry-title">
+    {% if p.url_doi %}<a href="{{ p.url_doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+  </p>
+  <p class="entry-meta">{{ p.authors }}</p>
+  <p class="entry-meta">
+    {% if p.status == "published" %}<em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %} ({{ p.year }}){% else %}<span class="tag">{{ p.status_label | default: "Under review" }}</span>{% endif %}
+    {% if p.pdf %} · <a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}
+  </p>
+  {% if p.content and p.content != "" %}
+  <details><summary>Abstract</summary>{{ p.content | markdownify }}</details>
+  {% endif %}
+</li>

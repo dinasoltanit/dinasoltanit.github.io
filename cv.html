@@ -1,0 +1,80 @@
+---
+layout: page
+title: CV
+permalink: /cv/
+redirect_from:
+  - /resume/
+---
+{% assign pdf_exists = site.static_files | where: "path", site.cv_pdf | first %}
+{% if pdf_exists %}<p class="cv-download"><a href="{{ site.cv_pdf | relative_url }}">Download PDF</a></p>{% endif %}
+
+<div class="cv">
+
+<h2>Education</h2>
+<dl>
+  <dt>2022–present</dt>
+  <dd><p><strong>PhD, Mechanical Engineering</strong>, University of Rochester</p>
+      <p class="sub">Complex Flow Group. Advisor: Hussein Aluie</p></dd>
+  <dt>{{ "" }}</dt>
+  <dd><p><strong>BSc, dual degree</strong>, Amirkabir University of Technology, Tehran</p>
+      <p class="sub">Theses: finite-element Navier–Stokes simulation of dielectric barrier discharge plasma actuators for drag reduction; method-of-moments analysis of electrostatic fields</p></dd>
+</dl>
+
+<h2>Research programs</h2>
+<dl>
+  <dt>Fall 2026</dt>
+  <dd><p>Participant, turbulence program, Simons Center for Geometry and Physics, Stony Brook</p></dd>
+</dl>
+
+<h2>Publications</h2>
+{% assign pubs = site.publications | sort: "date" | reverse %}
+<dl>
+  {% for p in pubs %}
+  <dt>{% if p.status == "published" %}{{ p.year }}{% else %}{{ p.status_label | default: "Under review" }}{% endif %}</dt>
+  <dd><p>{{ p.authors }}. {% if p.url_doi %}<a href="{{ p.url_doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}.{% if p.status == "published" %} <em>{{ p.venue }}</em>{% if p.details %} {{ p.details }}{% endif %}.{% endif %}</p></dd>
+  {% endfor %}
+</dl>
+
+{% assign talks = site.talks | sort: "date" | reverse %}
+<h2>Invited talks and seminars</h2>
+<dl>
+  {% for t in talks %}{% if t.kind == "Invited talk" or t.kind == "Seminar" %}
+  <dt>{{ t.date | date: "%b %Y" }}</dt>
+  <dd><p>{{ t.title }}</p><p class="sub">{{ t.event }}, {{ t.location }}</p></dd>
+  {% endif %}{% endfor %}
+</dl>
+
+<h2>Contributed talks</h2>
+<dl>
+  {% for t in talks %}{% unless t.kind == "Invited talk" or t.kind == "Seminar" %}
+  <dt>{{ t.date | date: "%b %Y" }}</dt>
+  <dd><p>{{ t.title }}</p><p class="sub">{{ t.event }}, {{ t.location }}</p></dd>
+  {% endunless %}{% endfor %}
+</dl>
+
+<h2>Honors</h2>
+<dl>
+  <dt>2026</dt>
+  <dd><p>Selected for a DFD-Interact session, APS Division of Fluid Dynamics meeting (about 20% of submitted abstracts)</p></dd>
+  <dt>{{ "" }}</dt>
+  <dd><p>Direct MSc admission offers, Amirkabir University of Technology and Sharif University of Technology</p></dd>
+</dl>
+
+<h2>Teaching and outreach</h2>
+<dl>
+  <dt>Summer 2026</dt>
+  <dd><p>Organizer and instructor, three-week summer program on shocks for high-school students, University of Rochester</p>
+      <p class="sub">Project: classifying shocks in the Orion Molecular Cloud Complex as collisional or collisionless</p></dd>
+  <dt>2026</dt>
+  <dd><p>Co-instructor, Python workshop on computational astrophysics (simulating colliding astrophysical jets)</p></dd>
+</dl>
+
+<h2>Computing</h2>
+<dl>
+  <dt>Languages</dt>
+  <dd><p>MATLAB, Python, LaTeX</p></dd>
+  <dt>Methods</dt>
+  <dd><p>Finite-volume solvers for the compressible Navier–Stokes equations; coarse-graining (filtering) analysis</p></dd>
+</dl>
+
+</div>

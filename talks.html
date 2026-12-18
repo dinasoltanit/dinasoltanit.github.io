@@ -1,0 +1,13 @@
+---
+layout: page
+title: Talks
+permalink: /talks/
+---
+{% assign talks = site.talks | sort: "date" | reverse %}
+{% assign years = talks | group_by_exp: "t", "t.date | date: '%Y'" %}
+{% for y in years %}
+<h2>{{ y.name }}</h2>
+<ul class="entries talks">
+  {% for t in y.items %}{% include talk.html talk=t %}{% endfor %}
+</ul>
+{% endfor %}
